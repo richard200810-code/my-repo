@@ -1,5 +1,5 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -9,7 +9,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <h3 className="font-heading text-2xl text-secondary-foreground">
-              Luxe Hair
+              LUX HAIR
             </h3>
             <p className="font-paragraph text-base text-secondary-foreground/80 leading-relaxed">
               Extensiones de cabello premium y pelucas elaboradas para quienes aprecian la calidad y la elegancia.
@@ -80,7 +80,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-secondary-foreground/20 pt-8">
           <p className="font-paragraph text-sm text-secondary-foreground/60 text-center">
-            © {new Date().getFullYear()} Luxe Hair. Todos los derechos reservados.
+            © {new Date().getFullYear()} LUX HAIR. Todos los derechos reservados.
           </p>
         </div>
       </div>
