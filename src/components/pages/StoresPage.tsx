@@ -1,6 +1,6 @@
-import { Image } from '@/components/ui/image';
-import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import { Image } from '@/components/ui/image';
 
 export default function StoresPage() {
   return (
@@ -10,8 +10,8 @@ export default function StoresPage() {
         {/* Storefront Image */}
         <div className="w-full">
           <Image
-            src="https://static.wixstatic.com/media/37e681_76556a5702614c2fa667218f92828271~mv2.png"
-            alt="Storefront"
+            src="https://static.wixstatic.com/media/37e681_14e40ab04785460c90e53a3844d4e5d9~mv2.jpg"
+            alt="Imagen ilustrativa de tienda LUX HAIR"
             width={1600}
             className="w-full h-auto"
           />
