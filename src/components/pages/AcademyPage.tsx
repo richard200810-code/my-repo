@@ -197,6 +197,12 @@ function TextureGuide() {
       <p className="text-xs uppercase tracking-widest text-primary/60">Knowledge · 06</p>
       <h3 className="mt-3 max-w-4xl font-heading text-3xl leading-tight text-primary md:text-4xl">Guía de texturas de cabello</h3>
       <p className="mt-5 max-w-3xl font-paragraph leading-relaxed text-primary/80">Estas son las denominaciones de la referencia de texturas. Úsalas para describir el acabado que buscas y confirma la muestra real antes de elegir. Esta guía no representa disponibilidad de inventario.</p>
+      <figure className="mt-8 max-w-[750px] overflow-hidden rounded-2xl border border-primary/10 bg-white">
+        <a href="https://static.wixstatic.com/media/37e681_89d43c93084b4433bf2d2b9d68e7cc3c~mv2.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir la guía visual de texturas en tamaño completo">
+          <Image src="https://static.wixstatic.com/media/37e681_89d43c93084b4433bf2d2b9d68e7cc3c~mv2.jpeg" alt="Comparación visual de quince texturas de cabello, de rizos cerrados a ondas y cabello liso" width="750" height="750" loading="lazy" className="block h-auto w-full object-contain" />
+        </a>
+        <figcaption className="px-4 py-3 font-paragraph text-sm text-primary/65">Referencia visual de texturas. Toca la imagen para verla completa.</figcaption>
+      </figure>
       <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Quince nombres de textura">
         {TEXTURE_REFERENCE.map(([original, spanish], index) => <div key={original} className="min-w-0 rounded-xl border border-primary/15 bg-primary/[0.035] p-5">
           <span className="font-paragraph text-xs uppercase tracking-[0.16em] text-primary/55">Textura {String(index + 1).padStart(2, '0')}</span>
