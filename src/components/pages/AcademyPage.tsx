@@ -40,7 +40,7 @@ export default function AcademyPage() {
               </div>
 
               {/* Visual Element */}
-              <div className="rounded-lg overflow-hidden">
+              <div className="w-full max-w-[320px] md:max-w-[420px] mx-auto md:mr-0 rounded-lg overflow-hidden">
                 <Image
                   src="https://static.wixstatic.com/media/37e681_2a711be23d4344e0936685504c14526e~mv2.png"
                   alt="Muestras de colores de extensiones de cabello"
