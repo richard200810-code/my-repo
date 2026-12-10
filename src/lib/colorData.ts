@@ -477,4 +477,4 @@ export function getColorByCode(code: string): HairColor | undefined {
 }
 
 // Sort by measured shade lightness while preserving each code/image pairing.
-c
+const shadeBrightness = [123, 178, 462, 496, 467, 532, 564, 371, 263, 473, 450, 396, 555, 633, 408, 745, 168, 266, 633, 818, 556, 237, 554, 394, 345, 490, 476, 384, 529, 545, 332, 376, 495, 490, 423, 518, 542, 594, 587, 645, 301, 472, 697, 518, 509, 604, 515, 573, 648, 448, 642, 514, 569, 593, 582, 595, 553, 338, 597, 626, 648, 537, 655, 609, 685, 7]
