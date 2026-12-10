@@ -40,13 +40,13 @@ export default function AcademyPage() {
               </div>
 
               {/* Visual Element */}
-              <div className="rounded-lg overflow-hidden min-h-[300px]">
+              <div className="rounded-lg overflow-hidden bg-[#eee8e2]">
                 <Image
-                  src="https://static.wixstatic.com/media/37e681_afaa5974b3854f918d8e59af7e06da4b~mv2.png?originWidth=576&originHeight=384"
-                  alt="Colorful hair - vibrant pink, blue, and purple waves"
-                  width={576}
-                  height={384}
-                  className="w-full h-full object-cover"
+                  src="https://static.wixstatic.com/media/37e681_2a711be23d4344e0936685504c14526e~mv2.png"
+                  alt="Muestras de colores de extensiones de cabello"
+                  width={1312}
+                  height={1750}
+                  className="w-full h-[420px] md:h-[560px] object-contain"
                 />
               </div>
             </div>
