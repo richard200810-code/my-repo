@@ -22,7 +22,7 @@ export default function AcademyPage() {
         {/* Color Guide Featured Block */}
         <section className="w-full py-16 md:py-24 bg-background">
           <div className="max-w-[100rem] mx-auto px-4 md:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
               {/* Content */}
               <div>
                 <h2 className="font-heading text-4xl md:text-5xl text-primary mb-6">
@@ -40,7 +40,7 @@ export default function AcademyPage() {
               </div>
 
               {/* Visual Element */}
-              <div className="w-full max-w-[320px] md:max-w-[420px] mx-auto md:mr-0 rounded-lg overflow-hidden">
+              <div className="w-full rounded-lg overflow-hidden">
                 <Image
                   src="https://static.wixstatic.com/media/37e681_2a711be23d4344e0936685504c14526e~mv2.png"
                   alt="Muestras de colores de extensiones de cabello"
