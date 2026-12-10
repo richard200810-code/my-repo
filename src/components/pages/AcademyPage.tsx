@@ -93,7 +93,7 @@ function KnowledgeSection() {
           </a>)}
           <a href="#como-elegir-extensiones" className="rounded-2xl border border-primary/15 bg-primary/[0.035] p-6 hover:bg-primary/[0.08]"><span className="text-xs uppercase tracking-widest text-primary/60">Guía 04</span><h3 className="mt-4 font-heading text-2xl text-primary">Cómo elegir extensiones de cabello</h3><p className="mt-3 font-paragraph leading-relaxed text-primary/75">Encuentra la opción adecuada para ti: objetivo, método, color y rutina.</p><span className="mt-5 inline-block text-sm font-semibold text-primary">Leer guía →</span></a>
           <a href="#guia-de-largos-de-extensiones" className="rounded-2xl border border-primary/15 bg-primary/[0.035] p-6 transition-colors hover:bg-primary/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><span className="text-xs uppercase tracking-widest text-primary/60">Guía 05</span><h3 className="mt-4 font-heading text-2xl text-primary">¿Qué largo de extensiones elegir?</h3><p className="mt-3 font-paragraph leading-relaxed text-primary/75">Compara medidas en centímetros y pulgadas y visualiza el efecto antes de decidir.</p><span className="mt-5 inline-block text-sm font-semibold text-primary">Leer guía →</span></a>
-          <a href="#guia-de-texturas-de-cabello" className="rounded-2xl border border-primary/15 bg-primary/[0.035] p-6 transition-colors hover:bg-primary/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><span className="text-xs uppercase tracking-widest text-primary/60">Guía 06</span><h3 className="mt-4 font-heading text-2xl text-primary">Guía de texturas de cabello</h3><p className="mt-3 font-paragraph leading-relaxed text-primary/75">Conoce 15 nombres de textura y prepara una consulta de color, largo y acabado.</p><span className="mt-5 inline-block text-sm font-semibold text-primary">Leer guía →</span></a>
+          <a href="#guia-de-texturas-de-cabello" className="rounded-2xl border border-primary/15 bg-primary/[0.035] p-6 transition-colors hover:bg-primary/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><span className="text-xs uppercase tracking-widest text-primary/60">Guía 06</span><h3 className="mt-4 font-heading text-2xl text-primary">Guía de texturas de cabello</h3><p className="mt-3 font-paragraph leading-relaxed text-primary/75">Compara visualmente 15 texturas y encuentra el acabado que buscas.</p><span className="mt-5 inline-block text-sm font-semibold text-primary">Leer guía →</span></a>
         </nav>
         <div className="space-y-16">
           {KNOWLEDGE_ARTICLES.map((article, index) => <article key={article.id} id={article.id} className="scroll-mt-24 border-t border-primary/15 pt-10">
@@ -173,44 +173,18 @@ function LengthGuide() {
   </article>;
 }
 
-const TEXTURE_REFERENCE = [
-  ['Loose Curly', 'Rizo suelto'],
-  ['Deep Curly', 'Rizo cerrado'],
-  ['Kinky Curly', 'Rizo muy cerrado'],
-  ['Water Waver', 'Onda efecto agua'],
-  ['Natural Wave', 'Onda natural'],
-  ['15mm Curly', 'Rizo de 15 mm'],
-  ['Loose Wave', 'Onda suelta'],
-  ['Deep 曲', 'Nombre de referencia por confirmar'],
-  ['Body Wave', 'Onda con cuerpo'],
-  ['Kinky Straight', 'Liso con textura'],
-  ['4.5mm Curly', 'Rizo de 4.5 mm'],
-  ['Big Wave', 'Onda amplia'],
-  ['New Curly', 'New Curly'],
-  ['Deep Body', 'Deep Body'],
-  ['New NW', 'Nombre de referencia por confirmar'],
-] as const;
-
 function TextureGuide() {
   return (
     <article id="guia-de-texturas-de-cabello" className="scroll-mt-24 border-t border-primary/15 pt-10">
       <p className="text-xs uppercase tracking-widest text-primary/60">Knowledge · 06</p>
       <h3 className="mt-3 max-w-4xl font-heading text-3xl leading-tight text-primary md:text-4xl">Guía de texturas de cabello</h3>
-      <p className="mt-5 max-w-3xl font-paragraph leading-relaxed text-primary/80">Estas son las denominaciones de la referencia de texturas. Úsalas para describir el acabado que buscas y confirma la muestra real antes de elegir. Esta guía no representa disponibilidad de inventario.</p>
+      <p className="mt-5 max-w-3xl font-paragraph leading-relaxed text-primary/80">Explora estas 15 texturas como referencia visual para elegir el acabado que buscas. La forma de las ondas y los rizos puede variar según el cabello; confirma la muestra real antes de decidir.</p>
       <figure className="mt-8 max-w-[750px] overflow-hidden rounded-2xl border border-primary/10 bg-white">
         <a href="https://static.wixstatic.com/media/37e681_89d43c93084b4433bf2d2b9d68e7cc3c~mv2.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir la guía visual de texturas en tamaño completo">
           <Image src="https://static.wixstatic.com/media/37e681_89d43c93084b4433bf2d2b9d68e7cc3c~mv2.jpeg" alt="Comparación visual de quince texturas de cabello, de rizos cerrados a ondas y cabello liso" width="750" height="750" loading="lazy" className="block h-auto w-full object-contain" />
         </a>
         <figcaption className="px-4 py-3 font-paragraph text-sm text-primary/65">Referencia visual de texturas. Toca la imagen para verla completa.</figcaption>
       </figure>
-      <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Quince nombres de textura">
-        {TEXTURE_REFERENCE.map(([original, spanish], index) => <div key={original} className="min-w-0 rounded-xl border border-primary/15 bg-primary/[0.035] p-5">
-          <span className="font-paragraph text-xs uppercase tracking-[0.16em] text-primary/55">Textura {String(index + 1).padStart(2, '0')}</span>
-          <h4 className="mt-3 break-words font-heading text-xl leading-tight text-primary">{spanish}</h4>
-          <p className="mt-2 break-words font-paragraph text-sm text-primary/65">Referencia: {original}</p>
-        </div>)}
-      </div>
-      <p className="mt-6 max-w-3xl rounded-xl border border-primary/15 bg-primary/[0.035] p-5 font-paragraph text-sm leading-relaxed text-primary/75">“Deep 曲” y “New NW” se conservan tal como aparecen en la referencia original porque su nombre comercial necesita confirmación. “New Curly” y “Deep Body” también se mantienen con su nombre original.</p>
       <div className="mt-6 flex flex-wrap gap-5 text-sm text-primary"><a href="#knowledge" className="underline underline-offset-4">Volver a Knowledge ↑</a></div>
     </article>
   );
