@@ -475,3 +475,6 @@ export function searchColors(query: string): HairColor[] {
 export function getColorByCode(code: string): HairColor | undefined {
   return allColors.find((color) => color.code.toLowerCase() === code.toLowerCase());
 }
+
+// Sort by measured shade lightness while preserving each code/image pairing.
+c
