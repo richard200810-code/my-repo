@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { X, Search } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import { allColors } from '@/lib/colorData';
+import { Search, X } from 'lucide-react';
+import { useState } from 'react';
 
 interface HairColor {
   code: string;
@@ -67,7 +67,7 @@ export default function HairColorSelector({ onSelect, selectedCode, compact = fa
             {/* Large Hair Square Preview */}
             <div className="flex-shrink-0">
               <div className="relative w-44 h-44 md:w-56 md:h-56 border border-secondary/20 rounded-md bg-white p-2">
-                
+
                 {/* Hair Image or Placeholder */}
                 <div className="w-full h-full overflow-hidden bg-secondary/5 flex items-center justify-center">
                   {currentSelected.hasImage && currentSelected.imageUrl ? (
@@ -162,6 +162,7 @@ export default function HairColorSelector({ onSelect, selectedCode, compact = fa
                     <Image
                       src={color.imageUrl}
                       alt={color.code}
+                      loading="lazy"
                       className="w-full h-full object-cover"
                       width={420}
                     />
