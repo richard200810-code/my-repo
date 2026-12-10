@@ -40,13 +40,13 @@ export default function AcademyPage() {
               </div>
 
               {/* Visual Element */}
-              <div className="rounded-lg overflow-hidden bg-[#eee8e2]">
+              <div className="rounded-lg overflow-hidden">
                 <Image
                   src="https://static.wixstatic.com/media/37e681_2a711be23d4344e0936685504c14526e~mv2.png"
                   alt="Muestras de colores de extensiones de cabello"
                   width={1312}
                   height={1750}
-                  className="w-full h-[420px] md:h-[560px] object-contain"
+                  className="block w-full h-auto"
                 />
               </div>
             </div>
