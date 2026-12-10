@@ -475,4 +475,3 @@ export function searchColors(query: string): HairColor[] {
 export function getColorByCode(code: string): HairColor | undefined {
   return allColors.find((color) => color.code.toLowerCase() === code.toLowerCase());
 }
-X
