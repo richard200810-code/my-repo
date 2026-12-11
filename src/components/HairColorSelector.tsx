@@ -1,6 +1,6 @@
 import { Image } from '@/components/ui/image';
 import { allColors } from '@/lib/colorData';
-import { Search, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useState } from 'react';
 
 interface HairColor {
