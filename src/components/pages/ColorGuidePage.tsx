@@ -1,9 +1,8 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HairColorSelector from '@/components/HairColorSelector';
-import { ChevronRight } from 'lucide-react';
+import Header from '@/components/Header';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function ColorGuidePage() {
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
@@ -29,11 +28,11 @@ export default function ColorGuidePage() {
 
       {/* Hero Section */}
       <section className="w-full max-w-[100rem] mx-auto px-6 md:px-12 py-16 md:py-24">
-        <div className="max-w-2xl">
+        <div className="w-full">
           <div className="text-xs md:text-sm font-paragraph text-secondary/60 uppercase tracking-widest mb-6">
             Academia · Guía profesional
           </div>
-          <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl text-secondary mb-6 leading-tight">
+          <h1 className="font-heading text-[clamp(18px,5.2vw,72px)] whitespace-nowrap text-secondary mb-6 leading-tight">
             Guía de Color LUX Hair
           </h1>
           <p className="font-paragraph text-sm text-secondary/60 italic border-l-4 border-secondary/30 pl-4">
