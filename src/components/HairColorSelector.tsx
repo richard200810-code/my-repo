@@ -60,63 +60,6 @@ export default function HairColorSelector({ onSelect, selectedCode, compact = fa
 
       </div>
 
-      {/* Selected Preview - Large Square at Top */}
-      {currentSelected && (
-        <div className="mb-12 p-8 border border-secondary/20 bg-secondary/2">
-          <div className="flex flex-col md:flex-row items-center gap-8">
-            {/* Large Hair Square Preview */}
-            <div className="flex-shrink-0">
-              <div className="relative w-44 h-44 md:w-56 md:h-56 border border-secondary/20 rounded-md bg-white p-2">
-
-                {/* Hair Image or Placeholder */}
-                <div className="w-full h-full overflow-hidden bg-secondary/5 flex items-center justify-center">
-                  {currentSelected.hasImage && currentSelected.imageUrl ? (
-                    <Image
-                      src={currentSelected.imageUrl}
-                      alt={currentSelected.code}
-                      className="w-full h-full object-cover"
-                      width={420}
-                    />
-                  ) : (
-                    <div className="text-center px-4">
-                      <p className="font-paragraph text-xs text-secondary/50">Imagen pendiente</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Text Info */}
-            <div className="flex-1">
-              <div className="mb-4">
-                <h3 className="font-heading text-3xl md:text-4xl text-secondary mb-2">
-                  {currentSelected.code}
-                </h3>
-                <p className="font-paragraph text-lg text-secondary/70">
-                  {currentSelected.seriesLabel}
-                </p>
-              </div>
-              <div className="space-y-2 text-sm font-paragraph text-secondary/60">
-                <p><span className="font-semibold">Código:</span> {currentSelected.code}</p>
-                {!currentSelected.hasImage && (
-                  <p className="text-secondary/70 italic">Imagen pendiente</p>
-                )}
-              </div>
-            </div>
-
-            {/* Close Button */}
-            {selectedColor && (
-              <button
-                onClick={() => setSelectedColor(null)}
-                className="p-2 hover:bg-secondary/10 transition-colors"
-              >
-                <X size={24} className="text-secondary" />
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
       {/* Color Grid - Square Reference Cards */}
       <div className="mb-8">
         <p className="font-paragraph text-sm text-secondary/60 mb-6">
