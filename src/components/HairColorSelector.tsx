@@ -35,7 +35,6 @@ export default function HairColorSelector({ onSelect, selectedCode, compact = fa
     if (onSelect) onSelect(color.code);
   };
 
-  const currentSelected = selectedColor || filteredColors.find(c => c.code === selectedCode);
 
   return (
     <div className="w-full">
