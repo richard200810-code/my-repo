@@ -1,0 +1,46 @@
+---
+export const prerender = false;
+const loginState = Astro.url.searchParams.get('loginState');
+const errorCode = Astro.url.searchParams.get('errorCode');
+const error = Astro.url.searchParams.get('error');
+const verify = loginState === 'EMAIL_VERIFICATION_REQUIRED';
+let notice = '';
+if (verify) notice = 'Revisa tu correo e introduce el código de verificación para terminar el registro.';
+else if (loginState === 'OWNER_APPROVAL_REQUIRED') notice = 'Tu registro está pendiente de aprobación. Te avisaremos cuando puedas ingresar.';
+else if (errorCode === 'emailAlreadyExists') notice = 'Este correo ya tiene una cuenta. Inicia sesión para continuar.';
+else if (loginState || error) notice = 'No pudimos completar el registro. Revisa tus datos o inicia sesión si ya creaste la cuenta.';
+const logo = 'https://static.wixstatic.com/media/37e681_2c43341cdb5745e8bd16dcd9cda34679~mv2.png';
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<title>Registro de miembros | LUX HAIR México</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#25211d;background:#f5f1ea}*{box-sizing:border-box}body{margin:0}a{color:inherit}.header{border-bottom:1px solid #d9cec3;background:#f5f1ea}.header-inner{max-width:1180px;margin:auto;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px}.header img{width:165px;max-width:42vw;height:auto}.header a{text-decoration:none;font-size:13px}.shell{min-height:calc(100vh - 135px);max-width:1180px;margin:auto;padding:70px 26px 90px;display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}.intro{padding-top:24px}.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#786b60;font-weight:bold}.intro h1{font:normal clamp(48px,5vw,76px)/1.04 Georgia,serif;margin:18px 0 24px}.intro p{font-size:18px;line-height:1.65;color:#655a50;max-width:450px}.benefits{border-top:1px solid #cbbdb1;margin-top:44px;padding-top:24px}.benefits p{font-size:14px;margin:0 0 15px}.card{background:#ebe4dc;border:1px solid #d8cbbf;padding:38px 42px}.card h2{font:normal 36px Georgia,serif;margin:0 0 12px}.sub{font-size:14px;line-height:1.55;color:#655a50;margin-bottom:26px}.notice{background:#f9f5f0;border-left:3px solid #977b63;padding:13px 15px;font-size:14px;line-height:1.5;margin:0 0 22px}.field{display:block;margin:18px 0 6px;font-size:13px;font-weight:600}.input{width:100%;height:48px;border:1px solid #b5a79a;background:#fff;padding:12px 13px;font:inherit;border-radius:0}.input:focus{outline:2px solid #8c7057;outline-offset:1px}.hint{font-size:12px;color:#6c6259;line-height:1.5;margin:8px 0 0}.optin{display:flex;gap:11px;align-items:flex-start;font-size:13px;line-height:1.5;margin:23px 0;color:#50463e}.optin input{margin-top:2px;accent-color:#25211d}.submit{width:100%;border:0;background:#25211d;color:white;padding:16px;font:inherit;font-size:14px;letter-spacing:.06em;cursor:pointer}.submit:hover{background:#493c32}.below{text-align:center;font-size:13px;margin:22px 0 0}.below a{text-decoration:underline}.foot{border-top:1px solid #d9cec3;padding:22px 26px;text-align:center;color:#756a61;font-size:12px}@media(max-width:760px){.shell{display:block;padding:34px 18px 55px}.intro{padding:0}.intro h1{font-size:46px;margin:12px 0}.intro p{font-size:15px}.benefits{display:none}.card{margin-top:28px;padding:25px 21px}.card h2{font-size:30px}.header-inner{padding:15px 18px}.header img{width:138px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-inner"><a href="/"><img src={logo} alt="LUX HAIR" /></a><a href="/">Volver al sitio</a></div></header>
+<main class="shell">
+<section class="intro"><div class="kicker">LUX HAIR · MÉXICO</div><h1>Tu acceso a Existencia</h1><p>Crea tu cuenta para consultar nuestra galería privada de extensiones y elegir las piezas que te interesan.</p><div class="benefits"><p>01&nbsp; Explora las fotografías por método de aplicación.</p><p>02&nbsp; Guarda tus selecciones y consulta disponibilidad.</p><p>03&nbsp; Habla directamente con nuestro equipo si lo deseas.</p></div></section>
+<section class="card" aria-labelledby="form-title"><h2 id="form-title">Crear cuenta</h2><p class="sub">Regístrate con tu correo. Guardaremos tu número de WhatsApp en tu perfil para atender tus consultas.</p>
+{notice && <p class="notice" role="status">{notice} {errorCode === 'emailAlreadyExists' && <a href="/api/auth/login?returnToUrl=%2Fexistencia">Iniciar sesión</a>}</p>}
+{verify ? <form action="/api/auth/verify-email" method="post"><label class="field" for="code">Código recibido por correo</label><input class="input" id="code" name="verificationCode" autocomplete="one-time-code" required/><input type="hidden" name="failureUrl" value="/registro"/><button class="submit" style="margin-top:22px" type="submit">Verificar correo</button></form> : <form id="register" action="/api/auth/signup" method="post"><label class="field" for="email">Correo electrónico</label><input class="input" id="email" name="email" type="email" autocomplete="email" required/><label class="field" for="password">Contraseña</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required/><label class="field" for="phone">WhatsApp con lada</label><input class="input" id="phone" name="phone-display" type="tel" autocomplete="tel" inputmode="tel" placeholder="+52 55 1234 5678" required/><p class="hint">Usaremos este número para responderte. No es la contraseña de tu cuenta.</p><label class="optin"><input id="promos" type="checkbox"/><span>Quiero recibir novedades y promociones de LUX HAIR por WhatsApp. Puedo dejar de recibirlas cuando quiera.</span></label><input type="hidden" name="returnToUrl" value="/bienvenida"/><input type="hidden" name="failureUrl" value="/registro"/><button class="submit" type="submit">Crear cuenta</button></form>}
+<p class="below">¿Ya tienes cuenta? <a href="/api/auth/login?returnToUrl=%2Fexistencia">Iniciar sesión</a></p></section>
+</main><footer class="foot">© LUX HAIR México</footer>
+<script>
+const form = document.querySelector('#register');
+const phoneInput = document.querySelector('#phone');
+if (phoneInput) phoneInput.value = sessionStorage.getItem('lux-registration-phone') || '';
+form?.addEventListener('submit', event => {
+ const digits = String(phoneInput?.value || '').replace(/[^0-9]/g, '');
+ if (digits.length < 10 || digits.length > 15) { event.preventDefault(); phoneInput?.setCustomValidity('Escribe un número de 10 a 15 dígitos con lada.'); phoneInput?.reportValidity(); return; }
+ phoneInput?.setCustomValidity('');
+ sessionStorage.setItem('lux-registration-phone', '+' + digits);
+ sessionStorage.setItem('lux-registration-promos', document.querySelector('#promos')?.checked ? 'yes' : 'no');
+});
+phoneInput?.addEventListener('input', () => phoneInput.setCustomValidity(''));
+</script>
+</body></html>
