@@ -1,0 +1,42 @@
+---
+import { members } from '@wix/members';
+export const prerender = false;
+let member;
+try { member = (await members.getCurrentMember({ fieldsets: ['FULL'] })).member; } catch (error) { console.error(error); }
+if (!member?._id) return Astro.redirect('/registro');
+const savedPhone = Array.isArray(member.contact?.phones) ? member.contact.phones[0] || '' : '';
+const logo = 'https://static.wixstatic.com/media/37e681_2c43341cdb5745e8bd16dcd9cda34679~mv2.png';
+---
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow,noarchive"/><title>Bienvenida | LUX HAIR México</title>
+<style>:root{font-family:Arial,Helvetica,sans-serif;color:#25211d;background:#f5f1ea}*{box-sizing:border-box}body{margin:0}a{color:inherit}.header{border-bottom:1px solid #d9cec3}.header-inner{max-width:1080px;margin:auto;padding:18px 25px;display:flex;align-items:center;justify-content:space-between}.header img{width:165px;max-width:42vw;height:auto}.header a{text-decoration:none;font-size:13px}.main{max-width:1080px;margin:auto;padding:74px 25px 100px;display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}.kicker{font-size:11px;letter-spacing:.22em;color:#786b60;font-weight:bold}.main h1{font:normal clamp(49px,5vw,74px)/1.05 Georgia,serif;margin:18px 0 23px}.main p{color:#655a50;font-size:17px;line-height:1.6}.panel{background:#ebe4dc;border:1px solid #d8cbbf;padding:38px 42px}.panel h2{font:normal 33px Georgia,serif;margin:0 0 12px}.panel p{font-size:14px}.field{display:block;margin:18px 0 7px;font-size:13px;font-weight:bold}.input{width:100%;height:48px;padding:12px;border:1px solid #b5a79a;background:#fff;font:inherit}.button{display:block;text-align:center;width:100%;background:#25211d;color:white;text-decoration:none;border:0;padding:15px 18px;font:inherit;font-size:14px;cursor:pointer;margin-top:17px}.button.secondary{background:none;color:#25211d;border:1px solid #827469}.status{min-height:22px;font-size:13px!important;color:#5a514a!important}.fine{font-size:12px!important}.foot{border-top:1px solid #d9cec3;padding:22px;text-align:center;color:#756a61;font-size:12px}@media(max-width:760px){.main{display:block;padding:37px 18px 60px}.main h1{font-size:45px}.main p{font-size:15px}.panel{margin-top:31px;padding:26px 20px}.header-inner{padding:15px 18px}.header img{width:138px}}</style>
+</head><body><header class="header"><div class="header-inner"><a href="/"><img src={logo} alt="LUX HAIR"/></a><a href="/">Volver al sitio</a></div></header>
+<main class="main"><section><div class="kicker">LUX HAIR · MÉXICO</div><h1>Bienvenida a LUX HAIR</h1><p>Tu cuenta te permite consultar la galería privada. Para hablar con nuestro equipo por WhatsApp, abre el mensaje y envíalo desde tu teléfono.</p></section>
+<section class="panel" id="panel" data-has-phone={savedPhone ? 'yes' : 'no'}><h2>Completa el contacto</h2><p>Guardamos tu número para responder consultas. WhatsApp abre una conversación nueva; el mensaje no se envía automáticamente.</p><label class="field" for="phone">Tu WhatsApp con lada</label><input class="input" id="phone" type="tel" autocomplete="tel" inputmode="tel" value={savedPhone} placeholder="+52 55 1234 5678"/><button class="button secondary" id="save" type="button">Guardar número</button><p class="status" id="status" role="status"></p><a class="button" id="whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/525539555886">Abrir WhatsApp y enviar mensaje</a><a class="button secondary" href="/existencia">Ver Existencia</a><p class="fine">Para recibir promociones por WhatsApp, indícalo en el mensaje que tú envíes. La disponibilidad se confirma con nuestro equipo.</p></section></main><footer class="foot">© LUX HAIR México</footer>
+<script>
+const panel = document.querySelector('#panel');
+const phoneInput = document.querySelector('#phone');
+const status = document.querySelector('#status');
+const waLink = document.querySelector('#whatsapp');
+const storedPhone = sessionStorage.getItem('lux-registration-phone');
+const promos = sessionStorage.getItem('lux-registration-promos') === 'yes';
+if (storedPhone && phoneInput) phoneInput.value = storedPhone;
+const message = promos ? 'Hola, me registré en LUX HAIR. Quiero consultar las extensiones y acepto recibir novedades y promociones por WhatsApp.' : 'Hola, me registré en LUX HAIR. Quiero consultar las extensiones disponibles.';
+if (waLink) waLink.href = 'https://wa.me/525539555886?text=' + encodeURIComponent(message);
+async function savePhone() {
+ const digits = String(phoneInput?.value || '').replace(/[^0-9]/g, '');
+ if (digits.length < 10 || digits.length > 15) { if (status) status.textContent = 'Escribe un número válido de 10 a 15 dígitos con lada.'; return; }
+ if (status) status.textContent = 'Guardando tu número…';
+ try {
+   const response = await fetch('/api/member-phone', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: '+' + digits }) });
+   const result = await response.json();
+   if (!response.ok || !result.ok) throw new Error('save failed');
+   sessionStorage.removeItem('lux-registration-phone');
+   if (status) status.textContent = 'Número guardado en tu perfil.';
+ } catch {
+   if (status) status.textContent = 'No se pudo guardar el número. Inténtalo otra vez.';
+ }
+}
+document.querySelector('#save')?.addEventListener('click', savePhone);
+if (storedPhone) savePhone();
+else if (panel?.dataset.hasPhone === 'yes' && status) status.textContent = 'Tu número ya está guardado.';
+</script></body></html>
