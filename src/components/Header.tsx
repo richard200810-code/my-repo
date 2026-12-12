@@ -17,6 +17,7 @@ export default function Header() {
     { name: 'Inicio', path: '/' },
     { name: 'Compra', path: '/stores' },
     { name: 'Productos', path: '/products' },
+    { name: 'Existencias', path: '/stocks' },
     { name: 'Herramientas y Accesorios', path: '/tools-accessories' },
     { name: 'Academia', path: '/academy' },
     { name: 'Contacto', path: '/contact' },
