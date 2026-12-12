@@ -271,9 +271,8 @@ export default function ProductsPage() {
                 focalPointY={27.710843373493976}>{String(index + 1).padStart(2, '0')} / 06</div></div><div
                 className="grid gap-4 sm:grid-cols-3"
                 focalPointX={72.48995983935743}
-                focalPointY={27.710843373493976}>{(items.length ? items : [{ _id: section.key, itemName: 'Consulta de disponibilidad', itemDescription: 'Solicita información de colores, largos y formatos disponibles.', itemImage: section.key === 'feather' ? 'https://static.wixstatic.com/media/37e681_05f146f0033145f2915e504923228f99~mv2.jpg' : section.key === 'halo' ? 'https://gistarhair.com/wp-content/uploads/2025/09/gistar-wrap-ponytail-banner.webp' : section.image, length: undefined, color: 'Por confirmar' } as HairExtensionsandWigs]).map((product) => <Link
+                focalPointY={27.710843373493976}>{(items.length ? items : [{ _id: section.key, itemName: 'Consulta de disponibilidad', itemDescription: 'Solicita información de colores, largos y formatos disponibles.', itemImage: section.key === 'feather' ? 'https://static.wixstatic.com/media/37e681_05f146f0033145f2915e504923228f99~mv2.jpg' : section.key === 'halo' ? 'https://gistarhair.com/wp-content/uploads/2025/09/gistar-wrap-ponytail-banner.webp' : section.image, length: undefined, color: 'Por confirmar' } as HairExtensionsandWigs]).map((product) => <div
                 key={product._id}
-                to={product._id === section.key ? '/contact' : `/products/${product._id}`}
                 className="group border-t border-primary/15 pt-4"
                 focalPointX={72.48995983935743}
                 focalPointY={27.710843373493976}><div
@@ -292,13 +291,7 @@ export default function ProductsPage() {
                 focalPointY={27.710843373493976}>{product.length ? product.length + '"' : product.color || 'LUX HAIR'}</p><h4
                 className="mt-2 font-heading text-lg leading-tight"
                 focalPointX={72.48995983935743}
-                focalPointY={27.710843373493976}>{product.itemName || section.title}</h4><span
-                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold"
-                focalPointX={72.48995983935743}
-                focalPointY={27.710843373493976}>Ver ficha <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                focalPointX={72.48995983935743}
-                focalPointY={27.710843373493976} /></span></Link>)}</div></div>
+                focalPointY={27.710843373493976}>{product.itemName || section.title}</h4></div>)}</div></div>
             </motion.article>
           );})}</div>
         </section>
