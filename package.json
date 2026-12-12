@@ -54,7 +54,7 @@
     "@typescript-eslint/parser": "^8.47.0",
     "@typescript-eslint/utils": "^8.47.0",
     "@typescript-eslint/visitor-keys": "^8.47.0",
-    "@wix/astro": "^3.1.4",
+    "@wix/astro": "^2.75.5",
     "@wix/astro-pages": "^2.0.1",
     "@wix/babel-plugin-jsx-dynamic-data": "1.0.19",
     "@wix/babel-plugin-jsx-source-attrs": "^1.1.0",
