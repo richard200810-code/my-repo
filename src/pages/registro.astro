@@ -31,15 +31,16 @@ const logo = 'https://static.wixstatic.com/media/37e681_2c43341cdb5745e8bd16dcd9
 <p class="below">¿Ya tienes cuenta? <a href="/api/auth/login?returnToUrl=%2Fexistencia">Iniciar sesión</a></p></section>
 </main><footer class="foot">© LUX HAIR México</footer>
 <script>
-const form = document.querySelector('#register');
-const phoneInput = document.querySelector('#phone');
+const form = document.querySelector<HTMLFormElement>('#register');
+const phoneInput = document.querySelector<HTMLInputElement>('#phone');
+const promosInput = document.querySelector<HTMLInputElement>('#promos');
 if (phoneInput) phoneInput.value = sessionStorage.getItem('lux-registration-phone') || '';
 form?.addEventListener('submit', event => {
  const digits = String(phoneInput?.value || '').replace(/[^0-9]/g, '');
  if (digits.length < 10 || digits.length > 15) { event.preventDefault(); phoneInput?.setCustomValidity('Escribe un número de 10 a 15 dígitos con lada.'); phoneInput?.reportValidity(); return; }
  phoneInput?.setCustomValidity('');
  sessionStorage.setItem('lux-registration-phone', '+' + digits);
- sessionStorage.setItem('lux-registration-promos', document.querySelector('#promos')?.checked ? 'yes' : 'no');
+ sessionStorage.setItem('lux-registration-promos', promosInput?.checked ? 'yes' : 'no');
 });
 phoneInput?.addEventListener('input', () => phoneInput.setCustomValidity(''));
 </script>
