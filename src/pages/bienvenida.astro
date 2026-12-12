@@ -13,10 +13,10 @@ const logo = 'https://static.wixstatic.com/media/37e681_2c43341cdb5745e8bd16dcd9
 <main class="main"><section><div class="kicker">LUX HAIR · MÉXICO</div><h1>Bienvenida a LUX HAIR</h1><p>Tu cuenta te permite consultar la galería privada. Para hablar con nuestro equipo por WhatsApp, abre el mensaje y envíalo desde tu teléfono.</p></section>
 <section class="panel" id="panel" data-has-phone={savedPhone ? 'yes' : 'no'}><h2>Completa el contacto</h2><p>Guardamos tu número para responder consultas. WhatsApp abre una conversación nueva; el mensaje no se envía automáticamente.</p><label class="field" for="phone">Tu WhatsApp con lada</label><input class="input" id="phone" type="tel" autocomplete="tel" inputmode="tel" value={savedPhone} placeholder="+52 55 1234 5678"/><button class="button secondary" id="save" type="button">Guardar número</button><p class="status" id="status" role="status"></p><a class="button" id="whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/525539555886">Abrir WhatsApp y enviar mensaje</a><a class="button secondary" href="/existencia">Ver Existencia</a><p class="fine">Para recibir promociones por WhatsApp, indícalo en el mensaje que tú envíes. La disponibilidad se confirma con nuestro equipo.</p></section></main><footer class="foot">© LUX HAIR México</footer>
 <script>
-const panel = document.querySelector('#panel');
-const phoneInput = document.querySelector('#phone');
-const status = document.querySelector('#status');
-const waLink = document.querySelector('#whatsapp');
+const panel = document.querySelector<HTMLElement>('#panel');
+const phoneInput = document.querySelector<HTMLInputElement>('#phone');
+const status = document.querySelector<HTMLElement>('#status');
+const waLink = document.querySelector<HTMLAnchorElement>('#whatsapp');
 const storedPhone = sessionStorage.getItem('lux-registration-phone');
 const promos = sessionStorage.getItem('lux-registration-promos') === 'yes';
 if (storedPhone && phoneInput) phoneInput.value = storedPhone;
