@@ -63,6 +63,7 @@ export default function Header() {
               <Link
                 key={link.path}
                 to={link.path}
+                reloadDocument={link.path === '/stocks'}
                 className="whitespace-nowrap font-paragraph text-[15px] text-primary transition-opacity hover:opacity-65"
               >
                 {link.name}
@@ -104,6 +105,7 @@ export default function Header() {
                 <Link
                   key={link.path}
                   to={link.path}
+                  reloadDocument={link.path === '/stocks'}
                   onClick={() => setMobileMenuOpen(false)}
                   className="py-2.5 font-paragraph text-base text-primary transition-opacity hover:opacity-65"
                 >
