@@ -1,15 +1,14 @@
 import PageSEO from '@/components/PageSEO';
-import { MemberProvider } from '@/integrations';
-import { createBrowserRouter, RouterProvider, Navigate, Outlet } from 'react-router-dom';
-import { lazy, Suspense } from 'react';
-import { ScrollToTop } from '@/lib/scroll-to-top';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { MemberProvider } from '@/integrations';
 import ErrorPage from '@/integrations/errorHandlers/ErrorPage';
+import { ScrollToTop } from '@/lib/scroll-to-top';
+import { lazy, Suspense } from 'react';
+import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 
 // Lazy load all page components
 const HomePage = lazy(() => import('@/components/pages/HomePage'));
 const ProductsPage = lazy(() => import('@/components/pages/ProductsPage'));
-const ProductDetailPage = lazy(() => import('@/components/pages/ProductDetailPage'));
 const ContactPage = lazy(() => import('@/components/pages/ContactPage'));
 const StoresPage = lazy(() => import('@/components/pages/StoresPage'));
 const StoreDetailPage = lazy(() => import('@/components/pages/StoreDetailPage'));
@@ -60,7 +59,7 @@ const router = createBrowserRouter([
       },
       {
         path: "products/:id",
-        element: <ProductDetailPage />,
+        element: <Navigate to="/products" replace />,
         routeMetadata: {
           pageIdentifier: 'product-detail',
         },
