@@ -1,11 +1,7 @@
 ---
 import '../styles/fonts.css';
-import { members } from '@wix/members';
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'private, no-store');
-let member;
-try { member = (await members.getCurrentMember({ fieldsets: ['FULL'] })).member; } catch (error) { console.error('stock member check failed', error); }
-if (!member?._id) return Astro.redirect('/registro');
 ---
 <!doctype html>
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#f5f1ea"><title>Luxhair | Selector de extensiones</title><style is:global>:root{--ink:#241b19;--wine:#604b40;--light:#f4eee7;--line:#e3d9d2}
