@@ -9,7 +9,6 @@ import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-rou
 // Lazy load all page components
 const HomePage = lazy(() => import('@/components/pages/HomePage'));
 const ProductsPage = lazy(() => import('@/components/pages/ProductsPage'));
-const ProductoCortinaRemy22Page = lazy(() => import('@/components/pages/ProductoCortinaRemy22Page'));
 const ContactPage = lazy(() => import('@/components/pages/ContactPage'));
 const StoresPage = lazy(() => import('@/components/pages/StoresPage'));
 const StoreDetailPage = lazy(() => import('@/components/pages/StoreDetailPage'));
@@ -63,13 +62,6 @@ const router = createBrowserRouter([
         element: <Navigate to="/products" replace />,
         routeMetadata: {
           pageIdentifier: 'product-detail',
-        },
-      },
-      {
-        path: "producto/cortina-remy-22",
-        element: <ProductoCortinaRemy22Page />,
-        routeMetadata: {
-          pageIdentifier: 'producto-cortina-remy-22',
         },
       },
       {
