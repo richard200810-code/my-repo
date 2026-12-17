@@ -22,6 +22,14 @@ export function normalizePath(value: string): string {
 const plainText = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 export function getPageSEO(value: string, detail?: PublicDetail | null): PageSEO {
   const path = normalizePath(value);
+  if (path === '/producto/cortina-remy-22') {
+    return {
+      title: 'Cortina Remy de 22 pulgadas | LUX HAIR México',
+      description: 'Conoce la Cortina Remy de 22 pulgadas de LUX HAIR. Consulta tonos, precio y disponibilidad antes de hacer tu pedido.',
+      canonical: SITE_ORIGIN + path,
+      noindex: true,
+    };
+  }
   const product = /^\/products\/[^/]+$/.test(path);
   const store = /^\/stores\/[^/]+$/.test(path);
   const known = Object.prototype.hasOwnProperty.call(PUBLIC_PAGES, path);
