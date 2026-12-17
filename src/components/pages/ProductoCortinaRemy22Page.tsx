@@ -1,9 +1,9 @@
-import { Image } from '@/components/ui/image';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
+import { Image } from '@/components/ui/image';
 import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 export default function ProductoCortinaRemy22Page() {
   const [selectedLength, setSelectedLength] = useState('22');
@@ -11,7 +11,7 @@ export default function ProductoCortinaRemy22Page() {
   const [quantity, setQuantity] = useState(1);
 
   const handleWhatsAppClick = () => {
-    const productName = 'Cortina Remy de cabello humano';
+    const productName = 'Cortina Remy';
     const length = '22 pulgadas';
     const tone = selectedTone || 'Consultar tonos disponibles';
     const message = `Hola, me interesa: ${productName} · ${length} · Tono: ${tone} · Cantidad: ${quantity}`;
@@ -22,7 +22,7 @@ export default function ProductoCortinaRemy22Page() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <Header />
-      
+
       <main className="flex-1 w-full">
         {/* Breadcrumb */}
         <div className="bg-white border-b border-gray-200">
@@ -40,12 +40,12 @@ export default function ProductoCortinaRemy22Page() {
         {/* Product Section */}
         <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            
+
             {/* Product Image */}
             <div className="flex items-center justify-center bg-white rounded-lg p-4 sm:p-6 lg:p-8 border border-gray-100">
               <Image
                 src="https://static.wixstatic.com/media/37e681_66b621050bb54dc7837bdf4e65e4596e~mv2.jpg"
-                alt="Cortina Remy de cabello humano 22 pulgadas"
+                alt="Cortina Remy 22 pulgadas"
                 width={400}
                 className="w-full h-auto object-contain"
               />
@@ -55,7 +55,7 @@ export default function ProductoCortinaRemy22Page() {
             <div className="flex flex-col justify-start">
               {/* Title */}
               <h1 className="font-heading text-4xl sm:text-5xl text-primary mb-4 leading-tight">
-                Cortina Remy de cabello humano
+                Cortina Remy
               </h1>
               <p className="font-heading text-2xl text-secondary mb-6">
                 22 pulgadas
@@ -64,27 +64,27 @@ export default function ProductoCortinaRemy22Page() {
               {/* Selling Points */}
               <div className="mb-8 space-y-3">
                 <p className="font-paragraph text-base text-secondary leading-relaxed">
-                  Cabello 100% humano de la más alta calidad, ideal para aplicaciones de cortina. Textura suave y natural con movimiento elegante.
+                  Cortina Remy de 22 pulgadas. Fotografía real de LUX HAIR para apreciar el acabado y comparar tonos antes de solicitar una cotización.
                 </p>
                 <ul className="space-y-2 text-secondary font-paragraph text-sm">
                   <li className="flex items-start gap-2">
                     <span className="text-buttonbackground mt-1">✓</span>
-                    <span>Cabello virgen sin procesar</span>
+                    <span>Fotografía real del producto</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-buttonbackground mt-1">✓</span>
-                    <span>Larga duración y resistencia</span>
+                    <span>Presentación en cortina</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-buttonbackground mt-1">✓</span>
-                    <span>Disponible en múltiples tonos</span>
+                    <span>Consulta los tonos disponibles</span>
                   </li>
                 </ul>
               </div>
 
               {/* Selectors */}
               <div className="space-y-6 mb-8">
-                
+
                 {/* Length Selector */}
                 <div>
                   <label className="block font-heading text-sm text-secondary mb-3">
@@ -103,7 +103,7 @@ export default function ProductoCortinaRemy22Page() {
                     </button>
                   </div>
                   <p className="text-xs text-secondary mt-2 font-paragraph">
-                    Consulta otros largos disponibles
+                    Consulta con nuestro equipo si buscas otro largo
                   </p>
                 </div>
 
@@ -178,7 +178,7 @@ export default function ProductoCortinaRemy22Page() {
         <div className="bg-buttonbackground bg-opacity-20 py-12 sm:py-16">
           <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-              
+
               {/* Detalles del Producto */}
               <div>
                 <h2 className="font-heading text-2xl text-primary mb-4">
@@ -186,13 +186,13 @@ export default function ProductoCortinaRemy22Page() {
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <p>
-                    La Cortina Remy de 22 pulgadas es una extensión de cabello humano de alta calidad, diseñada para aplicaciones de cortina que requieren volumen y movimiento natural.
+                    Esta cortina Remy de 22 pulgadas se muestra con una fotografía real de LUX HAIR. La imagen permite revisar su apariencia general antes de solicitar más información.
                   </p>
                   <p>
-                    Fabricada con cabello virgen sin procesar, mantiene su textura y brillo natural durante largo tiempo. Compatible con múltiples métodos de aplicación.
+                    Para confirmar el material, el peso por pieza y el método de instalación recomendado, consulta las especificaciones vigentes con nuestro equipo.
                   </p>
                   <p>
-                    Cada pieza es cuidadosamente seleccionada para garantizar consistencia en color, textura y calidad.
+                    El tono de la fotografía puede variar según la luz y la pantalla. Confirma el color antes de realizar un pedido.
                   </p>
                 </div>
               </div>
@@ -204,7 +204,7 @@ export default function ProductoCortinaRemy22Page() {
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <p>
-                    Disponemos de una amplia gama de tonos naturales que se adaptan a diferentes tipos de cabello y preferencias.
+                    Indícanos el tono que buscas o comparte una referencia de color. Te ayudaremos a revisar las opciones disponibles.
                   </p>
                   <p>
                     Para seleccionar el tono perfecto, te recomendamos:
@@ -215,7 +215,7 @@ export default function ProductoCortinaRemy22Page() {
                     <li>Consultar con un profesional</li>
                   </ul>
                   <p>
-                    Contacta con nosotros para ver muestras disponibles.
+                    Consulta la disponibilidad del tono elegido con nuestro equipo.
                   </p>
                 </div>
               </div>
@@ -227,13 +227,13 @@ export default function ProductoCortinaRemy22Page() {
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <p>
-                    Ofrecemos precios especiales y volúmenes para profesionales del cabello, estilistas y salones.
+                    Atendemos consultas de salones, estilistas y distribuidores.
                   </p>
                   <p>
                     Nuestro equipo está disponible para asesorarte en la selección de productos y cantidades según tus necesidades.
                   </p>
                   <p>
-                    Contacta directamente para conocer nuestras opciones de distribución y descuentos por volumen.
+                    Indica la cantidad que necesitas para recibir una cotización personalizada.
                   </p>
                 </div>
               </div>
@@ -245,16 +245,16 @@ export default function ProductoCortinaRemy22Page() {
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <div>
-                    <p className="font-semibold mb-1">¿Es cabello 100% humano?</p>
-                    <p>Sí, es cabello virgen sin procesar de la más alta calidad.</p>
+                    <p className="font-semibold mb-1">¿Cómo confirmo las especificaciones?</p>
+                    <p>Solicítanos los datos actualizados del material, peso y presentación antes de comprar.</p>
                   </div>
                   <div>
-                    <p className="font-semibold mb-1">¿Cuánto tiempo dura?</p>
-                    <p>Con cuidado adecuado, puede durar varios meses a años.</p>
+                    <p className="font-semibold mb-1">¿Cómo elijo el tono?</p>
+                    <p>Escribe el tono deseado en el formulario. También puedes compartir una referencia con nuestro equipo.</p>
                   </div>
                   <div>
-                    <p className="font-semibold mb-1">¿Se puede teñir?</p>
-                    <p>Sí, el cabello humano puede ser teñido por profesionales.</p>
+                    <p className="font-semibold mb-1">¿Hay precio y disponibilidad?</p>
+                    <p>Te los confirmaremos al preparar la cotización según el tono y la cantidad solicitada.</p>
                   </div>
                 </div>
               </div>
