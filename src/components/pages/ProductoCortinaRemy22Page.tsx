@@ -64,20 +64,20 @@ export default function ProductoCortinaRemy22Page() {
               {/* Selling Points */}
               <div className="mb-8 space-y-3">
                 <p className="font-paragraph text-base text-secondary leading-relaxed">
-                  Conoce la Cortina Remy de 22 pulgadas. Mira la fotografía real de LUX HAIR y consulta el tono que mejor combina con tu cabello.
+                  Descubre la Cortina Remy de 22 pulgadas. Cabello de calidad premium en presentación de cortina, perfecto para transformar tu look con elegancia y volumen.
                 </p>
                 <ul className="space-y-2 text-secondary font-paragraph text-sm">
                   <li className="flex items-start gap-2">
                     <span className="text-buttonbackground mt-1">✓</span>
-                    <span>Fotografía real del producto</span>
+                    <span>Cabello Remy de alta calidad</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-buttonbackground mt-1">✓</span>
-                    <span>Presentación en cortina</span>
+                    <span>Largo de 22 pulgadas</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-buttonbackground mt-1">✓</span>
-                    <span>Consulta los tonos disponibles</span>
+                    <span>Variedad de tonos disponibles</span>
                   </li>
                 </ul>
               </div>
@@ -102,9 +102,6 @@ export default function ProductoCortinaRemy22Page() {
                       22"
                     </button>
                   </div>
-                  <p className="text-xs text-secondary mt-2 font-paragraph">
-                    Consulta con nuestro equipo si buscas otro largo
-                  </p>
                 </div>
 
                 {/* Tone Selector */}
@@ -114,13 +111,13 @@ export default function ProductoCortinaRemy22Page() {
                   </label>
                   <input
                     type="text"
-                    placeholder="Consultar tonos disponibles"
+                    placeholder="Selecciona un tono"
                     value={selectedTone}
                     onChange={(e) => setSelectedTone(e.target.value)}
                     className="w-full px-4 py-2 border border-buttonborder rounded font-paragraph text-sm focus:outline-none focus:ring-2 focus:ring-buttonbackground"
                   />
                   <p className="text-xs text-secondary mt-2 font-paragraph">
-                    Especifica el tono deseado en tu consulta
+                    Tonos disponibles por consulta
                   </p>
                 </div>
 
@@ -186,13 +183,13 @@ export default function ProductoCortinaRemy22Page() {
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <p>
-                    Esta cortina Remy de 22 pulgadas se muestra con una fotografía real de LUX HAIR. La imagen permite revisar su apariencia general antes de solicitar más información.
+                    La Cortina Remy de 22 pulgadas es una extensión de cabello natural de alta calidad, ideal para agregar volumen y largo a tu cabello. Presentada en formato de cortina para facilitar su aplicación.
                   </p>
                   <p>
-                    Para confirmar el material, el peso por pieza y el método de instalación recomendado, consulta las especificaciones vigentes con nuestro equipo.
+                    Cabello 100% Remy, lo que garantiza que todas las cutículas están orientadas en la misma dirección, proporcionando un aspecto natural y duradero.
                   </p>
                   <p>
-                    El tono de la fotografía puede variar según la luz y la pantalla. Confirma el color antes de realizar un pedido.
+                    El tono puede variar ligeramente según la iluminación. Te recomendamos revisar la imagen en diferentes condiciones de luz para elegir el que mejor se adapte a tu cabello.
                   </p>
                 </div>
               </div>
@@ -204,18 +201,18 @@ export default function ProductoCortinaRemy22Page() {
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <p>
-                    Indícanos el tono que buscas o comparte una referencia de color. Te ayudaremos a revisar las opciones disponibles.
+                    Elige el tono que mejor se adapte a tu cabello natural o al resultado que deseas lograr. Contamos con una amplia variedad de tonos para que encuentres el perfecto.
                   </p>
                   <p>
-                    Para seleccionar el tono perfecto, te recomendamos:
+                    Para seleccionar el tono ideal, te recomendamos:
                   </p>
                   <ul className="list-disc list-inside space-y-2 ml-2">
                     <li>Comparar bajo luz natural</li>
-                    <li>Considerar el tono de raíz y puntas</li>
-                    <li>Consultar con un profesional</li>
+                    <li>Considerar el tono de raíz y puntas de tu cabello</li>
+                    <li>Consultar con un profesional si lo necesitas</li>
                   </ul>
                   <p>
-                    Consulta la disponibilidad del tono elegido con nuestro equipo.
+                    Si tienes dudas sobre qué tono elegir, nuestro equipo está disponible para ayudarte.
                   </p>
                 </div>
               </div>
@@ -223,17 +220,17 @@ export default function ProductoCortinaRemy22Page() {
               {/* Antes de elegir */}
               <div>
                 <h2 className="font-heading text-2xl text-primary mb-4">
-                  Antes de elegir
+                  Antes de comprar
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <p>
-                    Compara el tono con tu cabello a la luz del día y considera el resultado que buscas.
+                    Verifica que el largo y el tono sean los que buscas. La Cortina Remy de 22 pulgadas es perfecta para un look voluminoso y natural.
                   </p>
                   <p>
-                    Si tienes dudas sobre el largo, el tono o la presentación, nuestro equipo puede orientarte antes de comprar.
+                    Considera tu tipo de cabello y el resultado que deseas lograr. Si tienes dudas sobre la aplicación o el cuidado, nuestro equipo puede orientarte.
                   </p>
                   <p>
-                    Elige la cantidad que necesitas y confirma precio y disponibilidad antes de realizar tu pedido.
+                    Selecciona la cantidad que necesitas y procede con tu compra. Estamos aquí para ayudarte a conseguir el look que deseas.
                   </p>
                 </div>
               </div>
@@ -245,16 +242,16 @@ export default function ProductoCortinaRemy22Page() {
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <div>
-                    <p className="font-semibold mb-1">¿Cómo confirmo las especificaciones?</p>
-                    <p>Solicítanos los datos actualizados del material, peso y presentación antes de comprar.</p>
+                    <p className="font-semibold mb-1">¿Qué es el cabello Remy?</p>
+                    <p>El cabello Remy es cabello natural de alta calidad donde todas las cutículas están orientadas en la misma dirección, garantizando durabilidad y un aspecto natural.</p>
                   </div>
                   <div>
-                    <p className="font-semibold mb-1">¿Cómo elijo el tono?</p>
-                    <p>Escribe el tono deseado en el formulario. También puedes compartir una referencia con nuestro equipo.</p>
+                    <p className="font-semibold mb-1">¿Cómo elijo el tono correcto?</p>
+                    <p>Compara el tono con tu cabello bajo luz natural. Si buscas un tono específico, escríbelo en el campo de selección y nuestro equipo te confirmará la disponibilidad.</p>
                   </div>
                   <div>
-                    <p className="font-semibold mb-1">¿Hay precio y disponibilidad?</p>
-                    <p>Te confirmaremos precio y disponibilidad según el tono y la cantidad elegidos.</p>
+                    <p className="font-semibold mb-1">¿Cuál es el precio?</p>
+                    <p>El precio es MXN $3,005 por la Cortina Remy de 22 pulgadas. Puedes seleccionar la cantidad que necesites.</p>
                   </div>
                 </div>
               </div>
