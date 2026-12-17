@@ -64,7 +64,7 @@ export default function ProductoCortinaRemy22Page() {
               {/* Selling Points */}
               <div className="mb-8 space-y-3">
                 <p className="font-paragraph text-base text-secondary leading-relaxed">
-                  Cortina Remy de 22 pulgadas. Fotografía real de LUX HAIR para apreciar el acabado y comparar tonos antes de solicitar una cotización.
+                  Conoce la Cortina Remy de 22 pulgadas. Mira la fotografía real de LUX HAIR y consulta el tono que mejor combina con tu cabello.
                 </p>
                 <ul className="space-y-2 text-secondary font-paragraph text-sm">
                   <li className="flex items-start gap-2">
@@ -220,20 +220,20 @@ export default function ProductoCortinaRemy22Page() {
                 </div>
               </div>
 
-              {/* Para Profesionales */}
+              {/* Antes de elegir */}
               <div>
                 <h2 className="font-heading text-2xl text-primary mb-4">
-                  Para profesionales
+                  Antes de elegir
                 </h2>
                 <div className="space-y-4 font-paragraph text-secondary text-sm leading-relaxed">
                   <p>
-                    Atendemos consultas de salones, estilistas y distribuidores.
+                    Compara el tono con tu cabello a la luz del día y considera el resultado que buscas.
                   </p>
                   <p>
-                    Nuestro equipo está disponible para asesorarte en la selección de productos y cantidades según tus necesidades.
+                    Si tienes dudas sobre el largo, el tono o la presentación, nuestro equipo puede orientarte antes de comprar.
                   </p>
                   <p>
-                    Indica la cantidad que necesitas para recibir una cotización personalizada.
+                    Elige la cantidad que necesitas y confirma precio y disponibilidad antes de realizar tu pedido.
                   </p>
                 </div>
               </div>
@@ -254,7 +254,7 @@ export default function ProductoCortinaRemy22Page() {
                   </div>
                   <div>
                     <p className="font-semibold mb-1">¿Hay precio y disponibilidad?</p>
-                    <p>Te los confirmaremos al preparar la cotización según el tono y la cantidad solicitada.</p>
+                    <p>Te confirmaremos precio y disponibilidad según el tono y la cantidad elegidos.</p>
                   </div>
                 </div>
               </div>
