@@ -44,7 +44,7 @@ export default function ProductoCortinaRemy22Page() {
             {/* Product Image */}
             <div className="flex items-center justify-center bg-white rounded-lg p-4 sm:p-6 lg:p-8 border border-gray-100">
               <Image
-                src="https://static.wixstatic.com/media/37e681_66b621050bb54dc7837bdf4e65e4596e~mv2.jpg"
+                src="https://static.wixstatic.com/media/37e681_1335c27faa324cfabf95b39a6083e334~mv2.png"
                 alt="Cortina Remy 22 pulgadas"
                 width={400}
                 className="w-full h-auto object-contain"
@@ -153,22 +153,22 @@ export default function ProductoCortinaRemy22Page() {
                 </div>
               </div>
 
-              {/* Price Notice */}
-              <div className="bg-buttonbackground bg-opacity-30 border border-buttonbackground rounded p-4 mb-8">
-                <p className="font-paragraph text-sm text-secondary">
-                  <strong>Precio y disponibilidad por confirmar</strong>
+              {/* Price Section */}
+              <div className="mb-8">
+                <p className="font-heading text-3xl text-primary font-bold">
+                  MXN $3,005
                 </p>
               </div>
 
-              {/* WhatsApp Button */}
+              {/* Purchase Button */}
               <Button
-                onClick={handleWhatsAppClick}
-                className="w-full bg-primary hover:bg-secondary text-white font-heading text-base py-3 rounded transition-colors"
+                disabled
+                className="w-full bg-gray-300 text-gray-600 font-heading text-base py-3 rounded cursor-not-allowed"
               >
-                Consultar por WhatsApp
+                Comprar
               </Button>
               <p className="text-xs text-secondary text-center mt-3 font-paragraph">
-                +52 55 3955 5886
+                Pago en línea próximamente
               </p>
             </div>
           </div>
