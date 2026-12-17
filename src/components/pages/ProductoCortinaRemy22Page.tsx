@@ -117,7 +117,7 @@ export default function ProductoCortinaRemy22Page() {
                     className="w-full px-4 py-2 border border-buttonborder rounded font-paragraph text-sm focus:outline-none focus:ring-2 focus:ring-buttonbackground"
                   />
                   <p className="text-xs text-secondary mt-2 font-paragraph">
-                    Tonos disponibles por consulta
+                    Disponibilidad de tonos por confirmar
                   </p>
                 </div>
 
@@ -238,7 +238,7 @@ export default function ProductoCortinaRemy22Page() {
                   </div>
                   <div>
                     <p className="font-semibold mb-1">¿Cuál es el precio?</p>
-                    <p>El precio es MXN $3,005 por pieza. La compra se abrirá una vez que se complete el pago en línea seguro.</p>
+                    <p>Precio: MXN $3,005. La compra estará disponible cuando activemos el pago seguro.</p>
                   </div>
                 </div>
               </div>
